@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f91d3ddb_d9da2b60",
+        "filename": "deployments/bbsim-sadis-server.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000007
+      },
+      "writtenOn": "2020-12-03T19:52:35Z",
+      "side": 1,
+      "message": "We do have an helm-chart, but it won\u0027t harm to have a quicker way to install it if needed.",
+      "parentUuid": "aeac47f9_bcf7b401",
+      "revId": "32547b987d7da798107e173b0529106197400477",
+      "serverId": "2a2bfe1b-c5c2-48ed-9ac8-16438ab24388",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "119aec99_5331a27f",
         "filename": "internal/core/watcher.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "32547b987d7da798107e173b0529106197400477",
       "serverId": "2a2bfe1b-c5c2-48ed-9ac8-16438ab24388",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a27f5c01_a031cbd2",
+        "filename": "internal/core/watcher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000007
+      },
+      "writtenOn": "2020-12-03T19:52:35Z",
+      "side": 1,
+      "message": "Yep, that would be good",
+      "parentUuid": "119aec99_5331a27f",
+      "revId": "32547b987d7da798107e173b0529106197400477",
+      "serverId": "2a2bfe1b-c5c2-48ed-9ac8-16438ab24388",
+      "unresolved": false
     }
   ]
 }
