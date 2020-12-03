@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeac47f9_bcf7b401",
+        "filename": "deployments/bbsim-sadis-server.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000116
+      },
+      "writtenOn": "2020-12-03T17:48:57Z",
+      "side": 1,
+      "message": "might want to change this copy right. \nActually is this file needed at all ? can\u0027t we have this in the helm chart ?",
+      "revId": "32547b987d7da798107e173b0529106197400477",
+      "serverId": "2a2bfe1b-c5c2-48ed-9ac8-16438ab24388",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119aec99_5331a27f",
+        "filename": "internal/core/watcher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000116
+      },
+      "writtenOn": "2020-12-03T17:48:57Z",
+      "side": 1,
+      "message": "is the port here something that we ought to get from config ?",
+      "revId": "32547b987d7da798107e173b0529106197400477",
+      "serverId": "2a2bfe1b-c5c2-48ed-9ac8-16438ab24388",
+      "unresolved": true
+    }
+  ]
+}
