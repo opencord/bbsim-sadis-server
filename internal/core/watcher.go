@@ -27,7 +27,6 @@ import (
 	"k8s.io/client-go/kubernetes"
 	"net/http"
 	"sync"
-	"time"
 )
 
 type Watcher struct {
@@ -46,15 +45,34 @@ func NewWatcher(client *kubernetes.Clientset, store *Store, cf *utils.ConfigFlag
 
 func (w *Watcher) Watch(ctx context.Context, wg *sync.WaitGroup) {
 	defer wg.Done()
-	for {
-		logger.Debug(ctx, "fetching-pods")
-		services, err := w.client.CoreV1().Services("").List(context.TODO(), metav1.ListOptions{LabelSelector: "app=bbsim"})
-		if err != nil {
-			panic(err.Error())
+
+	// we need to watch for PODs, services can't respond to requests if the backend is not there
+	// note that when this container starts we receive notifications for all of the existing pods
+
+	watcher, err := w.client.CoreV1().Pods("").Watch(context.TODO(), metav1.ListOptions{LabelSelector: "app=bbsim"})
+	if err != nil {
+		logger.Fatalw(ctx, "error-while-watching-pods", log.Fields{"err": err})
+	}
+
+	ch := watcher.ResultChan()
+	for event := range ch {
+		pod, ok := event.Object.(*v1.Pod)
+		if !ok {
+			logger.Fatalw(ctx, "unexpected-type-while-watching-pod", log.Fields{"object": event.Object})
 		}
-		logger.Debugf(ctx, "There are %d services in the cluster", len(services.Items))
+
+		logger.Infow(ctx, "new-bbsim-pod-found", log.Fields{"pod": pod.Name, "namespace": pod.Namespace, "release": pod.Labels["release"]})
+
+		// note that we should one service
+		labelSelector := fmt.Sprintf("app=bbsim,release=%s", pod.Labels["release"])
+		services, err := w.client.CoreV1().Services(pod.Namespace).List(context.TODO(), metav1.ListOptions{LabelSelector: labelSelector})
+
+		if err != nil {
+			logger.Fatalw(ctx, "error-while-listing-services", log.Fields{"err": err})
+		}
+
+
 		w.handleServices(ctx, services)
-		time.Sleep(10 * time.Second)
 	}
 }
 
