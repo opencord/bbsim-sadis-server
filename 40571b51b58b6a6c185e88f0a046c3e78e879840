@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28dac82c_70828d46",
+        "filename": "VERSION",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000116
+      },
+      "writtenOn": "2021-05-31T13:01:55Z",
+      "side": 1,
+      "message": "I\u0027d go for a 0.3.0",
+      "revId": "40571b51b58b6a6c185e88f0a046c3e78e879840",
+      "serverId": "2a2bfe1b-c5c2-48ed-9ac8-16438ab24388",
+      "unresolved": true
+    }
+  ]
+}
