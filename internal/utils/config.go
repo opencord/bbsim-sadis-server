@@ -19,7 +19,7 @@ package utils
 import (
 	"flag"
 	"fmt"
-	"github.com/opencord/voltha-lib-go/v4/pkg/log"
+	"github.com/opencord/voltha-lib-go/v6/pkg/log"
 )
 
 const (
