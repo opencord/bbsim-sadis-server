@@ -105,3 +105,4 @@ func (s Server) serveBWPEntry(w http.ResponseWriter, r *http.Request) {
 
 	logger.Warnw(ctx, "sadis-bandwidthprofile-not-found", log.Fields{"id": id})
 }
+# [EOF] - delta:force

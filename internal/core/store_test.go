@@ -44,3 +44,4 @@ func Test_getBp(t *testing.T) {
 	assert.Equal(t, loaded.ID, bp.ID)
 	assert.Equal(t, loaded.AIR, bp.AIR)
 }
+# [EOF] - delta:force

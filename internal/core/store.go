@@ -78,3 +78,4 @@ func (s *Store) getBp(ctx context.Context, id string) (*SadisBWPEntry, error) {
 	}
 	return nil, fmt.Errorf("bp-not-found-in-store")
 }
+# [EOF] - delta:force

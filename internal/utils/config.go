@@ -63,3 +63,4 @@ func (cf *ConfigFlags) ParseCommandArguments() {
 
 	cf.LogFormat = *logFormat
 }
+# [EOF] - delta:force

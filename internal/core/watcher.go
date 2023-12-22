@@ -178,3 +178,4 @@ func (w *Watcher) queryPod(ctx context.Context, ip string, attempt int) error {
 
 	return nil
 }
+# [EOF] - delta:force

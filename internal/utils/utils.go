@@ -26,3 +26,4 @@ func GetHostName() string {
 	}
 	return hostname
 }
+# [EOF] - delta:force
